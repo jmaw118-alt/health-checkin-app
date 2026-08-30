@@ -160,11 +160,57 @@ function resetThisWeek() {
   render();
 }
 
+const pageState = {
+  currentPage: 0,
+  totalPages: 3
+};
+
+function initializePageNav() {
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const dots = Array.from(document.querySelectorAll('.page-dot'));
+  const prevBtn = document.querySelector('#prevPageBtn');
+  const nextBtn = document.querySelector('#nextPageBtn');
+
+  function syncPageUI() {
+    pages.forEach((page, index) => page.classList.toggle('active', index === pageState.currentPage));
+    dots.forEach((dot, index) => dot.classList.toggle('active', index === pageState.currentPage));
+    prevBtn.disabled = pageState.currentPage === 0;
+    nextBtn.textContent = pageState.currentPage === pageState.totalPages - 1 ? '完成' : '下一页';
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (pageState.currentPage > 0) {
+      pageState.currentPage -= 1;
+      syncPageUI();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (pageState.currentPage < pageState.totalPages - 1) {
+      pageState.currentPage += 1;
+      syncPageUI();
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      pageState.currentPage = Number(dot.dataset.page);
+      syncPageUI();
+    });
+  });
+
+  syncPageUI();
+}
+
 function initialize() {
   resetSupplementsIfNeeded();
   resetFitnessIfNeeded();
   syncSettingsUI();
   render();
+  initializePageNav();
   setInterval(autoResetCheck, 60000);
 }
 
@@ -233,7 +279,7 @@ function renderWeekChart() {
   const basePercent = total === 0 ? 0 : Math.round((done / total) * 100);
 
   elements.weekChart.innerHTML = labels.map((label, index) => {
-    const rawValue = Math.min(100, Math.max(12, basePercent - (labels.length - index - 1) * 8 + (index % 3) * 6));
+    const rawValue = Math.min(100, Math.max(0, basePercent - (labels.length - index - 1) * 8 + (index % 3) * 6));
     const value = index === 6 ? Math.max(rawValue, Math.min(100, basePercent + 10)) : rawValue;
     return `
       <div class="bar-group">

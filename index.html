@@ -22,132 +22,175 @@
       <div class="chip" id="ageChip">女 39 岁</div>
     </header>
 
-    <section class="profile-card">
-      <div class="profile-head">
-        <div class="avatar">♀</div>
-        <div>
-          <p class="label">身体需求</p>
-          <h2>个体化健康参数</h2>
-        </div>
-      </div>
-      <div class="metrics">
-        <label class="metric-field">
-          <span>年龄</span>
-          <input id="ageInput" type="number" min="18" max="80" value="39" />
-        </label>
-        <label class="metric-field">
-          <span>身高</span>
-          <input id="heightInput" type="number" min="100" max="220" value="160" />
-        </label>
-        <label class="metric-field">
-          <span>体重</span>
-          <input id="weightInput" type="number" min="30" max="220" value="120" />
-        </label>
-        <label class="metric-field">
-          <span>体脂</span>
-          <input id="bodyFatInput" type="number" min="5" max="60" value="30" />
-        </label>
-      </div>
-    </section>
-
-    <section class="plan-card">
-      <div class="section-head">
-        <h3>每周训练计划</h3>
-        <span class="mini-badge">固定安排</span>
-      </div>
-      <div class="schedule-list">
-        <div class="schedule-item accent-pink">
-          <div>
-            <p>周二</p>
-            <strong>爬坡健身</strong>
+    <div class="page-shell">
+      <section class="page active" data-page="0">
+        <section class="profile-card">
+          <div class="profile-head">
+            <div class="avatar">♀</div>
+            <div>
+              <p class="label">身体需求</p>
+              <h2>个体化健康参数</h2>
+            </div>
           </div>
-          <span>轻中强度有氧</span>
-        </div>
-        <div class="schedule-item accent-mint">
-          <div>
-            <p>周三</p>
-            <strong>无氧健身</strong>
+          <div class="metrics">
+            <label class="metric-field">
+              <span>年龄</span>
+              <input id="ageInput" type="number" min="18" max="80" value="39" />
+            </label>
+            <label class="metric-field">
+              <span>身高</span>
+              <input id="heightInput" type="number" min="100" max="220" value="160" />
+            </label>
+            <label class="metric-field">
+              <span>体重</span>
+              <input id="weightInput" type="number" min="30" max="220" value="120" />
+            </label>
+            <label class="metric-field">
+              <span>体脂</span>
+              <input id="bodyFatInput" type="number" min="5" max="60" value="30" />
+            </label>
           </div>
-          <span>力量+塑形</span>
-        </div>
-        <div class="schedule-item accent-pink">
-          <div>
-            <p>周四</p>
-            <strong>爬坡健身</strong>
+        </section>
+
+        <section class="plan-card">
+          <div class="section-head">
+            <h3>每周训练计划</h3>
+            <span class="mini-badge">固定安排</span>
           </div>
-          <span>持续燃脂</span>
-        </div>
-        <div class="schedule-item accent-mint">
-          <div>
-            <p>周五</p>
-            <strong>无氧健身</strong>
+          <div class="schedule-list">
+            <div class="schedule-item accent-pink">
+              <div>
+                <p>周二</p>
+                <strong>爬坡健身</strong>
+              </div>
+              <span>轻中强度有氧</span>
+            </div>
+            <div class="schedule-item accent-mint">
+              <div>
+                <p>周三</p>
+                <strong>无氧健身</strong>
+              </div>
+              <span>力量+塑形</span>
+            </div>
+            <div class="schedule-item accent-pink">
+              <div>
+                <p>周四</p>
+                <strong>爬坡健身</strong>
+              </div>
+              <span>持续燃脂</span>
+            </div>
+            <div class="schedule-item accent-mint">
+              <div>
+                <p>周五</p>
+                <strong>无氧健身</strong>
+              </div>
+              <span>核心+代谢</span>
+            </div>
           </div>
-          <span>核心+代谢</span>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="summary-card">
-      <div class="section-head">
-        <h3>本周完成情况</h3>
-        <span class="mini-badge" id="progressBadge">0/8</span>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-bar"><span id="progressBar"></span></div>
-        <p id="progressText">训练与保健品打卡还未开始</p>
-      </div>
-      <button class="reset-week-btn" id="resetWeekBtn" type="button">一键重置本周</button>
-    </section>
+        <section class="summary-card">
+          <div class="section-head">
+            <h3>本周完成情况</h3>
+            <span class="mini-badge" id="progressBadge">0/8</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><span id="progressBar"></span></div>
+            <p id="progressText">训练与保健品打卡还未开始</p>
+          </div>
+          <button class="reset-week-btn" id="resetWeekBtn" type="button">一键重置本周</button>
+        </section>
 
-    <section class="alert-card">
-      <div class="section-head compact-head">
-        <h3>今日提醒</h3>
-        <span class="mini-badge warning">健康提示</span>
-      </div>
-      <p id="todayTip" class="tip-text">今天请按计划完成训练与保健品。</p>
-    </section>
+        <section class="alert-card">
+          <div class="section-head compact-head">
+            <h3>今日提醒</h3>
+            <span class="mini-badge warning">健康提示</span>
+          </div>
+          <p id="todayTip" class="tip-text">今天请按计划完成训练与保健品。</p>
+        </section>
 
-    <section class="chart-card">
-      <div class="section-head compact-head">
-        <h3>本周完成率</h3>
-        <span class="mini-badge success" id="chartPercent">0%</span>
-      </div>
-      <div class="week-chart" id="weekChart" aria-label="本周完成率统计图"></div>
-    </section>
+        <section class="chart-card">
+          <div class="section-head compact-head">
+            <h3>本周完成率</h3>
+            <span class="mini-badge success" id="chartPercent">0%</span>
+          </div>
+          <div class="week-chart" id="weekChart" aria-label="本周完成率统计图"></div>
+        </section>
 
-    <section class="tab-panel active" id="fitnessPanel">
-      <div class="panel-head">
-        <h3>健身打卡</h3>
-        <span>生理期可跳过</span>
-      </div>
-      <div class="checklist" id="fitnessList"></div>
-    </section>
+        <section class="tab-panel active" id="fitnessPanel">
+          <div class="panel-head">
+            <h3>健身打卡</h3>
+            <span>生理期可跳过</span>
+          </div>
+          <div class="checklist" id="fitnessList"></div>
+        </section>
+      </section>
 
-    <section class="tab-panel active" id="supplementPanel">
-      <div class="panel-head">
-        <h3>保健品打卡</h3>
-        <span>不能同时吃</span>
+      <section class="page" data-page="1">
+        <section class="tab-panel active" id="supplementPanel">
+          <div class="panel-head">
+            <h3>保健品打卡</h3>
+            <span>不能同时吃</span>
+          </div>
+          <div class="supplement-guidance">
+            <div class="guide-item">
+              <span class="time-pill">07:30</span>
+              <p>复合维生素：早餐后，适合日常补充维矿。</p>
+            </div>
+            <div class="guide-item">
+              <span class="time-pill">08:30</span>
+              <p>钙片：早餐后或晚餐后，避开补铁时段。</p>
+            </div>
+            <div class="guide-item">
+              <span class="time-pill">12:30</span>
+              <p>鱼油：午餐后，和补铁分开更利于吸收。</p>
+            </div>
+            <div class="guide-item">
+              <span class="time-pill">20:30</span>
+              <p>补铁：晚间服用，至少与钙片相隔 2 小时。</p>
+            </div>
+          </div>
+          <div class="checklist" id="supplementList"></div>
+        </section>
+      </section>
+
+      <section class="page" data-page="2">
+        <section class="notes-card">
+          <div class="section-head compact-head">
+            <h3>健康记录</h3>
+            <span class="mini-badge warning">个人档案</span>
+          </div>
+          <div class="note-grid">
+            <div class="note-box">
+              <h4>体态提醒</h4>
+              <p>目前体重偏高，建议优先控制晚间加餐和高糖饮料，增加步数和力量训练的组合。</p>
+            </div>
+            <div class="note-box">
+              <h4>血脂管理</h4>
+              <p>保持低油、低反式脂肪饮食，增加深海鱼、蔬菜和全谷物，增强代谢稳定性。</p>
+            </div>
+            <div class="note-box">
+              <h4>贫血关注</h4>
+              <p>补铁需要和钙片分开，尽量在固定时间段打卡，避免同一时段重复服用。</p>
+            </div>
+            <div class="note-box">
+              <h4>生理期策略</h4>
+              <p>经期可选择跳过高强度项目，保留轻度拉伸、步行和恢复训练，保证节奏不被打断。</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <div class="page-controls" aria-label="分页控制">
+      <button id="prevPageBtn" type="button" class="nav-btn">上一页</button>
+      <div class="page-dots" aria-label="页面指示器">
+        <button class="page-dot active" type="button" data-page="0" aria-label="第 1 页"></button>
+        <button class="page-dot" type="button" data-page="1" aria-label="第 2 页"></button>
+        <button class="page-dot" type="button" data-page="2" aria-label="第 3 页"></button>
       </div>
-      <div class="supplement-guidance">
-        <div class="guide-item">
-          <span class="time-pill">07:30</span>
-          <p>复合维生素：早餐后，适合日常补充维矿。</p>
-        </div>
-        <div class="guide-item">
-          <span class="time-pill">08:30</span>
-          <p>钙片：早餐后或晚餐后，避开补铁时段。</p>
-        </div>
-        <div class="guide-item">
-          <span class="time-pill">12:30</span>
-          <p>鱼油：午餐后，和补铁分开更利于吸收。</p>
-        </div>
-        <div class="guide-item">
-          <span class="time-pill">20:30</span>
-          <p>补铁：晚间服用，至少与钙片相隔 2 小时。</p>
-        </div>
-      </div>
-      <div class="checklist" id="supplementList"></div>
-    </section>
+      <button id="nextPageBtn" type="button" class="nav-btn primary">下一页</button>
+    </div>
   </main>
 
   <script src="app.js"></script>
