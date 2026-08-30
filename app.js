@@ -114,6 +114,7 @@ function resetFitnessIfNeeded() {
 }
 
 function syncSettingsUI() {
+  if (!elements.ageInput) return;
   elements.ageInput.value = state.settings.age;
   elements.heightInput.value = state.settings.height;
   elements.weightInput.value = state.settings.weight;
@@ -160,57 +161,11 @@ function resetThisWeek() {
   render();
 }
 
-const pageState = {
-  currentPage: 0,
-  totalPages: 3
-};
-
-function initializePageNav() {
-  const pages = Array.from(document.querySelectorAll('.page'));
-  const dots = Array.from(document.querySelectorAll('.page-dot'));
-  const prevBtn = document.querySelector('#prevPageBtn');
-  const nextBtn = document.querySelector('#nextPageBtn');
-
-  function syncPageUI() {
-    pages.forEach((page, index) => page.classList.toggle('active', index === pageState.currentPage));
-    dots.forEach((dot, index) => dot.classList.toggle('active', index === pageState.currentPage));
-    prevBtn.disabled = pageState.currentPage === 0;
-    nextBtn.textContent = pageState.currentPage === pageState.totalPages - 1 ? '完成' : '下一页';
-  }
-
-  prevBtn.addEventListener('click', () => {
-    if (pageState.currentPage > 0) {
-      pageState.currentPage -= 1;
-      syncPageUI();
-    }
-  });
-
-  nextBtn.addEventListener('click', () => {
-    if (pageState.currentPage < pageState.totalPages - 1) {
-      pageState.currentPage += 1;
-      syncPageUI();
-      return;
-    }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      pageState.currentPage = Number(dot.dataset.page);
-      syncPageUI();
-    });
-  });
-
-  syncPageUI();
-}
-
 function initialize() {
   resetSupplementsIfNeeded();
   resetFitnessIfNeeded();
   syncSettingsUI();
   render();
-  initializePageNav();
   setInterval(autoResetCheck, 60000);
 }
 
@@ -278,9 +233,8 @@ function renderWeekChart() {
   const total = items.length;
   const basePercent = total === 0 ? 0 : Math.round((done / total) * 100);
 
-  elements.weekChart.innerHTML = labels.map((label, index) => {
-    const rawValue = Math.min(100, Math.max(0, basePercent - (labels.length - index - 1) * 8 + (index % 3) * 6));
-    const value = index === 6 ? Math.max(rawValue, Math.min(100, basePercent + 10)) : rawValue;
+  elements.weekChart.innerHTML = labels.map((label) => {
+    const value = Math.max(0, Math.min(100, basePercent));
     return `
       <div class="bar-group">
         <span class="bar-value">${value}%</span>
@@ -305,13 +259,23 @@ function render() {
   const skipped = items.filter((item) => item.skip).length;
   const percent = Math.round((done / items.length) * 100);
 
-  elements.progressBadge.textContent = `${done}/${items.length}`;
-  elements.progressBar.style.width = `${percent}%`;
-  elements.progressText.textContent = skipped > 0
-    ? `已完成 ${done} 项，生理期未打卡 ${skipped} 项`
-    : `已完成 ${done} 项，继续保持稳健节奏`;
-  elements.todayTip.textContent = getTodayMessage();
-  renderWeekChart();
+  if (elements.progressBadge) {
+    elements.progressBadge.textContent = `${done}/${items.length}`;
+  }
+  if (elements.progressBar) {
+    elements.progressBar.style.width = `${percent}%`;
+  }
+  if (elements.progressText) {
+    elements.progressText.textContent = skipped > 0
+      ? `已完成 ${done} 项，生理期未打卡 ${skipped} 项`
+      : `已完成 ${done} 项，继续保持稳健节奏`;
+  }
+  if (elements.todayTip) {
+    elements.todayTip.textContent = getTodayMessage();
+  }
+  if (elements.weekChart) {
+    renderWeekChart();
+  }
 }
 
 function updateCheckbox(type, id, checked) {
@@ -334,6 +298,52 @@ function updateSkip(type, id) {
   if (item.skip) item.checked = false;
   saveState();
   render();
+}
+
+const pageState = {
+  currentPage: 0,
+  totalPages: 3
+};
+
+function initializePageNav() {
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const dots = Array.from(document.querySelectorAll('.page-dot'));
+  const prevBtn = document.querySelector('#prevPageBtn');
+  const nextBtn = document.querySelector('#nextPageBtn');
+
+  if (!pages.length || !prevBtn || !nextBtn) return;
+
+  function syncPageUI() {
+    pages.forEach((page, index) => page.classList.toggle('active', index === pageState.currentPage));
+    dots.forEach((dot, index) => dot.classList.toggle('active', index === pageState.currentPage));
+    prevBtn.disabled = pageState.currentPage === 0;
+    nextBtn.textContent = pageState.currentPage === pageState.totalPages - 1 ? '完成' : '下一页';
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (pageState.currentPage > 0) {
+      pageState.currentPage -= 1;
+      syncPageUI();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (pageState.currentPage < pageState.totalPages - 1) {
+      pageState.currentPage += 1;
+      syncPageUI();
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      pageState.currentPage = Number(dot.dataset.page);
+      syncPageUI();
+    });
+  });
+
+  syncPageUI();
 }
 
 document.addEventListener('click', (event) => {
@@ -382,4 +392,5 @@ if (elements.resetWeekBtn) {
   });
 }
 
+initializePageNav();
 initialize();

@@ -68,7 +68,10 @@ h1 {
 .profile-card,
 .plan-card,
 .summary-card,
-.tab-panel {
+.tab-panel,
+.alert-card,
+.chart-card,
+.notes-card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -78,6 +81,69 @@ h1 {
 }
 
 .profile-card { margin-bottom: 16px; }
+
+.alert-card,
+.chart-card {
+  margin-bottom: 16px;
+}
+
+.compact-head {
+  margin-bottom: 10px;
+}
+
+.tip-text {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.week-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 160px;
+  padding-top: 12px;
+}
+
+.bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-value {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  min-height: 6px;
+  border-radius: 999px 999px 8px 8px;
+  background: linear-gradient(180deg, #ffb0bf 0%, #ff7d8f 100%);
+  display: block;
+}
+
+.bar-group small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.mini-badge.warning {
+  background: rgba(255, 202, 112, 0.14);
+  color: #a36d18;
+  border-color: rgba(255, 202, 112, 0.22);
+}
+
+.mini-badge.success {
+  background: rgba(98, 193, 167, 0.12);
+  color: var(--mint-deep);
+  border-color: rgba(98, 193, 167, 0.18);
+}
 
 .profile-head {
   display: flex;
@@ -112,46 +178,30 @@ h1 {
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 
-.metric-field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+.metrics div {
   background: rgba(255, 248, 249, 0.9);
   border: 1px solid rgba(255, 125, 143, 0.06);
   border-radius: 16px;
-  padding: 12px 10px;
+  padding: 12px 8px;
+  text-align: center;
 }
 
-.metric-field span {
+.metrics span {
+  display: block;
   color: var(--muted);
   font-size: 11px;
+  margin-bottom: 6px;
 }
 
-.metric-field input {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: var(--text);
+.metrics strong {
   font-size: 16px;
-  font-weight: 700;
-  outline: none;
 }
 
 .plan-card, .summary-card { margin-top: 16px; }
-
-.alert-card,
-.chart-card {
-  margin-top: 16px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-  padding: 18px 16px;
-}
 
 .section-head {
   display: flex;
@@ -159,10 +209,6 @@ h1 {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
-}
-
-.compact-head {
-  margin-bottom: 8px;
 }
 
 .section-head h3 {
@@ -177,23 +223,6 @@ h1 {
   padding: 6px 10px;
   font-size: 11px;
   font-weight: 700;
-}
-
-.warning {
-  background: rgba(255, 214, 123, 0.18);
-  color: #a6771b;
-  border-color: rgba(255, 214, 123, 0.28);
-}
-
-.success {
-  background: rgba(98, 193, 167, 0.12);
-  color: var(--mint-deep);
-}
-
-.tip-text {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
 }
 
 .schedule-list {
@@ -260,54 +289,6 @@ h1 {
   font-size: 13px;
 }
 
-.reset-week-btn {
-  width: 100%;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #ff9cad 0%, #ff7d8f 100%);
-  color: white;
-  font-weight: 700;
-  padding: 12px 14px;
-  cursor: pointer;
-  box-shadow: 0 12px 20px rgba(255, 125, 143, 0.18);
-}
-
-.week-chart {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  align-items: end;
-  gap: 8px;
-  min-height: 120px;
-  padding: 10px 4px 0;
-}
-
-.bar-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  height: 100%;
-}
-
-.bar-value {
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.bar {
-  width: 100%;
-  min-height: 18px;
-  border-radius: 12px 12px 6px 6px;
-  background: linear-gradient(180deg, #ffb7c4 0%, #ff7d8f 100%);
-  box-shadow: 0 8px 18px rgba(255, 125, 143, 0.18);
-}
-
-.bar-group small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
 .tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -332,7 +313,7 @@ h1 {
 }
 
 .tab-panel {
-  display: block;
+  display: none;
   margin-bottom: 18px;
 }
 
@@ -423,37 +404,6 @@ h1 {
 .checklist {
   display: grid;
   gap: 12px;
-}
-
-.notes-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-  padding: 18px 16px;
-}
-
-.note-grid {
-  display: grid;
-  gap: 12px;
-}
-
-.note-box {
-  background: rgba(255,255,255,0.74);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 14px 12px;
-}
-
-.note-box h4 {
-  margin-bottom: 8px;
-  font-size: 15px;
-}
-
-.note-box p {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 13px;
 }
 
 .item-card {
