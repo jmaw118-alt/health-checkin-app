@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="健康打卡图标">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffc3cf"/>
+      <stop offset="100%" stop-color="#ff7d8f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff5d1"/>
+      <stop offset="100%" stop-color="#ffd58a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+  <circle cx="256" cy="206" r="126" fill="rgba(255,255,255,0.22)"/>
+  <path d="M207 180c18-32 54-47 88-35 36 13 58 49 58 87 0 52-43 95-96 95-51 0-94-41-94-91 0-28 13-52 31-70 8-8 7-10 13-10z" fill="#fff5f7" opacity="0.9"/>
+  <path d="M250 170c18 0 32 15 32 33v11c0 18-14 33-32 33s-32-15-32-33v-11c0-18 14-33 32-33zm-81 116h162c16 0 29 13 29 29v16H140v-16c0-16 13-29 29-29zm53 46h56v18h-56zm67 0h54v18h-54z" fill="#ff8aa1"/>
+  <path d="M144 123c0-13 10-24 23-24h47l-16 52h-31c-13 0-23-11-23-24zm224 0c0-13-10-24-23-24h-47l16 52h31c13 0 23-11 23-24z" fill="rgba(255,255,255,0.5)"/>
+  <path d="M163 327h186c18 0 32 14 32 32v22H131v-22c0-18 14-32 32-32z" fill="url(#accent)"/>
+  <path d="M252 319c0 0 32 16 62 7 0 0-8 34-49 52-41-18-49-52-49-52 30 8 36-7 36-7z" fill="rgba(255,255,255,0.8)"/>
+</svg>

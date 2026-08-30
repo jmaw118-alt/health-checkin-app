@@ -1,0 +1,18 @@
+﻿{
+  "name": "健康打卡",
+  "short_name": "健康打卡",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7f8",
+  "theme_color": "#ff7d8f",
+  "lang": "zh-CN",
+  "description": "女性健身和保健品打卡应用，适合 iPhone 主页使用。",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

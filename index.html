@@ -1,0 +1,160 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#ff7d8f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="女性健身与保健品打卡应用，适合 iPhone 深度使用。" />
+  <title>健康打卡</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MY HEALTH</p>
+        <h1>健康打卡</h1>
+      </div>
+      <div class="chip" id="ageChip">女 39 岁</div>
+    </header>
+
+    <section class="profile-card">
+      <div class="profile-head">
+        <div class="avatar">♀</div>
+        <div>
+          <p class="label">身体需求</p>
+          <h2>个体化健康参数</h2>
+        </div>
+      </div>
+      <div class="metrics">
+        <label class="metric-field">
+          <span>年龄</span>
+          <input id="ageInput" type="number" min="18" max="80" value="39" />
+        </label>
+        <label class="metric-field">
+          <span>身高</span>
+          <input id="heightInput" type="number" min="100" max="220" value="160" />
+        </label>
+        <label class="metric-field">
+          <span>体重</span>
+          <input id="weightInput" type="number" min="30" max="220" value="120" />
+        </label>
+        <label class="metric-field">
+          <span>体脂</span>
+          <input id="bodyFatInput" type="number" min="5" max="60" value="30" />
+        </label>
+      </div>
+    </section>
+
+    <section class="plan-card">
+      <div class="section-head">
+        <h3>每周训练计划</h3>
+        <span class="mini-badge">固定安排</span>
+      </div>
+      <div class="schedule-list">
+        <div class="schedule-item accent-pink">
+          <div>
+            <p>周二</p>
+            <strong>爬坡健身</strong>
+          </div>
+          <span>轻中强度有氧</span>
+        </div>
+        <div class="schedule-item accent-mint">
+          <div>
+            <p>周三</p>
+            <strong>无氧健身</strong>
+          </div>
+          <span>力量+塑形</span>
+        </div>
+        <div class="schedule-item accent-pink">
+          <div>
+            <p>周四</p>
+            <strong>爬坡健身</strong>
+          </div>
+          <span>持续燃脂</span>
+        </div>
+        <div class="schedule-item accent-mint">
+          <div>
+            <p>周五</p>
+            <strong>无氧健身</strong>
+          </div>
+          <span>核心+代谢</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-card">
+      <div class="section-head">
+        <h3>本周完成情况</h3>
+        <span class="mini-badge" id="progressBadge">0/8</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><span id="progressBar"></span></div>
+        <p id="progressText">训练与保健品打卡还未开始</p>
+      </div>
+      <button class="reset-week-btn" id="resetWeekBtn" type="button">一键重置本周</button>
+    </section>
+
+    <section class="alert-card">
+      <div class="section-head compact-head">
+        <h3>今日提醒</h3>
+        <span class="mini-badge warning">健康提示</span>
+      </div>
+      <p id="todayTip" class="tip-text">今天请按计划完成训练与保健品。</p>
+    </section>
+
+    <section class="chart-card">
+      <div class="section-head compact-head">
+        <h3>本周完成率</h3>
+        <span class="mini-badge success" id="chartPercent">0%</span>
+      </div>
+      <div class="week-chart" id="weekChart" aria-label="本周完成率统计图"></div>
+    </section>
+
+    <section class="tab-panel active" id="fitnessPanel">
+      <div class="panel-head">
+        <h3>健身打卡</h3>
+        <span>生理期可跳过</span>
+      </div>
+      <div class="checklist" id="fitnessList"></div>
+    </section>
+
+    <section class="tab-panel active" id="supplementPanel">
+      <div class="panel-head">
+        <h3>保健品打卡</h3>
+        <span>不能同时吃</span>
+      </div>
+      <div class="supplement-guidance">
+        <div class="guide-item">
+          <span class="time-pill">07:30</span>
+          <p>复合维生素：早餐后，适合日常补充维矿。</p>
+        </div>
+        <div class="guide-item">
+          <span class="time-pill">08:30</span>
+          <p>钙片：早餐后或晚餐后，避开补铁时段。</p>
+        </div>
+        <div class="guide-item">
+          <span class="time-pill">12:30</span>
+          <p>鱼油：午餐后，和补铁分开更利于吸收。</p>
+        </div>
+        <div class="guide-item">
+          <span class="time-pill">20:30</span>
+          <p>补铁：晚间服用，至少与钙片相隔 2 小时。</p>
+        </div>
+      </div>
+      <div class="checklist" id="supplementList"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
